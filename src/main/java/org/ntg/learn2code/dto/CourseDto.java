@@ -6,5 +6,6 @@ public record CourseDto(
         Long id,
         String title,
         String description,
-        BigDecimal price
+        BigDecimal price,
+        String imageUrl
 ) {}

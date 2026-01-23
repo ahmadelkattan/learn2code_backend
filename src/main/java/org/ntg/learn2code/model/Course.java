@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor
+@Builder
 @Entity @Table(name = "courses")
 public class Course {
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,8 +20,9 @@ public class Course {
   @Column(nullable = false, precision = 10, scale = 2)
   private BigDecimal price;
 
+  @Column(name = "image_url")
   private String imageUrl;
 
-  @Column(nullable = false)
+  @Column(name = "is_active", nullable = false)
   private boolean isActive = true;
 }

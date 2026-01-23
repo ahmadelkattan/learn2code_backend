@@ -1,3 +1,4 @@
+// src/main/java/org/ntg/learn2code/model/Payment.java
 package org.ntg.learn2code.model;
 
 import jakarta.persistence.*;
@@ -17,6 +18,10 @@ public class Payment {
 
   @ManyToOne(optional = false) @JoinColumn(name = "user_id")
   private User user;
+
+  // NEW: optional student this payment was for
+  @ManyToOne(optional = true) @JoinColumn(name = "student_id")
+  private StudentProfile student;
 
   @Column(nullable = false, precision = 10, scale = 2) private BigDecimal amount;
   @Column(nullable = false, length = 3) private String currency = "USD";

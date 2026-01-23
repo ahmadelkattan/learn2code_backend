@@ -1,18 +1,11 @@
 package org.ntg.learn2code.model;
 
 import jakarta.persistence.*;
-import lombok.*;
-import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.Map;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
-import java.time.Instant;
 
 
 @Getter

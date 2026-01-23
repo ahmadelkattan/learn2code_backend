@@ -5,10 +5,10 @@ import lombok.*;
 import java.time.Instant;
 import org.ntg.learn2code.dto.CourseDto;
 
-
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor
-@Entity @Table(name = "user_courses", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id","course_id"}))
+@Entity
+@Table(name = "user_courses", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id","course_id"}))
 public class UserCourse {
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
@@ -22,6 +22,9 @@ public class UserCourse {
   @ManyToOne @JoinColumn(name = "payment_id")
   private Payment payment;
 
+  @ManyToOne(optional = true) @JoinColumn(name = "student_id")
+  private StudentProfile student;
+
   @Column(nullable = false)
   private Instant purchasedAt = Instant.now();
 
@@ -30,7 +33,8 @@ public class UserCourse {
             course.getId(),
             course.getTitle(),
             course.getDescription(),
-            course.getPrice()
+            course.getPrice(),
+            course.getImageUrl()   // ✅ 5th argument added
     );
   }
 }
